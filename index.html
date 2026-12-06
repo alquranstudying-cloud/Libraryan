@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Libraryan</title>
 <meta name="description" content="Tulisan singkat tentang Islam, kebiasaan, edukasi, pengembangan diri, dan juga seputar kehidupan.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Libraryan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -95,6 +102,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <nav class="top"><div class="wrap">
   <a class="logo" href="#beranda"><i></i>Libraryan</a>
   <a class="l" href="#artikel" data-nav="artikel">Artikel</a>
+  <button class="btn ghost" id="install" type="button" hidden>Pasang aplikasi</button>
   <span id="navOut"><a class="l" href="#masuk" data-nav="masuk">Masuk</a> <a class="btn" href="#daftar">Daftar gratis</a></span>
   <span id="navIn" hidden><span class="l" id="hi" style="color:var(--soft);font-weight:600"></span> <button class="btn ghost" id="logout" type="button">Keluar</button></span>
 </div></nav>
@@ -103,8 +111,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <span>Libraryan. Artikel hanya untuk anggota terdaftar.</span>
   <span>Tulisan singkat tentang Islam, kebiasaan, edukasi, pengembangan diri, dan kehidupan.</span>
 </div></footer>
+<div id="iosTip" class="band" hidden style="padding-block:14px;background:var(--panel);font-size:15px"><div class="wrap">Pasang Libraryan di iPhone: ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>Tambahkan ke Layar Utama</b>. <button class="btn ghost" id="iosClose" type="button" style="min-height:36px;margin-left:8px">Tutup</button></div></div>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="app.js"></script>
+<script>
+{
+let ev=null;const b=document.getElementById("install");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener("click",async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true});
+addEventListener("appinstalled",()=>{b.hidden=true});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+let seen=false;try{seen=localStorage.getItem("lib_ios_tip")}catch(e){}
+if(ios&&!standalone&&!seen)document.getElementById("iosTip").hidden=false;
+document.getElementById("iosClose").addEventListener("click",()=>{document.getElementById("iosTip").hidden=true;try{localStorage.setItem("lib_ios_tip","1")}catch(e){}});
+}
+</script>
 </body>
 </html>
