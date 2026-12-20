@@ -1,6 +1,7 @@
 // Membuat halaman artikel biasa (HTML statis) agar bisa dibaca dan diindeks Google.
 // Dijalankan otomatis oleh GitHub Action (.github/workflows/seo.yml).
 // Hasil: artikel/<slug>/index.html, artikel/index.html, sitemap.xml, dan daftar artikel di index.html.
+import vm from "node:vm";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
 
 const BASE = "https://alquranstudying-cloud.github.io/Libraryan/";
@@ -24,6 +25,11 @@ if (process.env.ARTIKEL_JSON) {
 const list = rows.filter(a => a && /^[a-z0-9][a-z0-9-]*$/.test(a.slug || "") && a.judul && a.isi);
 if (!list.length) throw new Error("Tidak ada artikel yang termuat; berkas lama tidak diubah.");
 
+// Gambar sampul dari gambar.js (slug -> gambar/<slug>.jpg)
+const IMG = (() => { try { const w = {}; vm.runInNewContext(readFileSync("gambar.js", "utf8"), { window: w }); return w.LIBRARYAN_GAMBAR || {}; } catch { return {}; } })();
+const imgOk = a => typeof IMG[a.slug] === "string" && /^gambar\/[\w.-]+$/.test(IMG[a.slug]) && existsSync(IMG[a.slug]);
+const ogImg = a => imgOk(a) ? BASE + IMG[a.slug] : `${BASE}icons/icon-512.png`;
+
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const bodyHtml = t => String(t || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
   .map(p => p.startsWith("## ") ? `<h2>${esc(p.slice(3))}</h2>` : `<p dir="auto">${esc(p).replace(/\n/g, "<br>")}</p>`).join("\n");
@@ -33,9 +39,10 @@ const day = d => new Date(d).toISOString().slice(0, 10);
 const tanggal = d => new Date(d).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 const artUrl = a => `${BASE}artikel/${a.slug}/`;
 
-const card = (a, i, pre) => `<a class="card" href="${pre}artikel/${a.slug}/"><div class="art">${art(COL[i % COL.length], i)}</div><div class="bd"><div class="meta"><span class="tag">Gratis</span><span>${esc(a.kategori)}</span><span>${esc(a.menit)} menit baca</span></div><h3>${esc(a.judul)}</h3><p>${esc(a.ringkasan)}</p></div></a>`;
+const pic = (a, i, pre, lazy = true) => imgOk(a) ? `<img src="${pre}${IMG[a.slug]}" alt=""${lazy ? ' loading="lazy"' : ""}>` : art(COL[i % COL.length], i);
+const card = (a, i, pre) => `<a class="card" href="${pre}artikel/${a.slug}/"><div class="art${imgOk(a) ? " photo" : ""}">${pic(a, i, pre)}</div><div class="bd"><div class="meta"><span class="tag">Gratis</span><span>${esc(a.kategori)}</span><span>${esc(a.menit)} menit baca</span></div><h3>${esc(a.judul)}</h3><p>${esc(a.ringkasan)}</p></div></a>`;
 
-const page = ({ pre, title, desc, canonical, type = "website", head = "", main }) => `<!DOCTYPE html>
+const page = ({ pre, title, desc, canonical, type = "website", head = "", main, image = `${BASE}icons/icon-512.png` }) => `<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -48,7 +55,8 @@ const page = ({ pre, title, desc, canonical, type = "website", head = "", main }
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${BASE}icons/icon-512.png">
+<meta property="og:image" content="${image}">
+<meta name="twitter:card" content="${image.endsWith("icon-512.png") ? "summary" : "summary_large_image"}">
 <meta property="og:locale" content="id_ID">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="${pre}icons/favicon.svg?v=2">
@@ -88,12 +96,12 @@ list.forEach((a, i) => {
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: a.judul, description: a.ringkasan, articleSection: a.kategori,
     inLanguage: "id", datePublished: new Date(a.terbit).toISOString(), author: { "@type": "Person", name: "Ibnukhoir" },
     publisher: { "@type": "Organization", name: "Libraryan", logo: { "@type": "ImageObject", url: `${BASE}icons/icon-512.png` } },
-    image: `${BASE}icons/icon-512.png`, mainEntityOfPage: artUrl(a) };
+    image: ogImg(a), mainEntityOfPage: artUrl(a) };
   const main = `<section class="band"><article class="read">
 <a class="back" href="../">Kembali ke artikel</a>
 <div class="meta"><span>${esc(a.kategori)}</span><span>${esc(a.menit)} menit baca</span><span>Oleh Ibnukhoir</span><time datetime="${day(a.terbit)}">${tanggal(a.terbit)}</time></div>
 <h1>${esc(a.judul)}</h1>
-<div class="art">${art(COL[i % COL.length], i)}</div>
+<div class="art${imgOk(a) ? " photo" : ""}">${pic(a, i, "../../", false)}</div>
 <div class="body">
 ${bodyHtml(a.isi)}
 </div>
@@ -101,7 +109,7 @@ ${nx && nx !== a ? `<div class="gate" style="margin-top:36px;text-align:left"><p
 </article></section>`;
   mkdirSync(`artikel/${a.slug}`, { recursive: true });
   writeFileSync(`artikel/${a.slug}/index.html`, page({
-    pre: "../../", title: `${a.judul} | Libraryan`, desc: a.ringkasan, canonical: artUrl(a), type: "article",
+    pre: "../../", title: `${a.judul} | Libraryan`, desc: a.ringkasan, canonical: artUrl(a), type: "article", image: ogImg(a),
     head: `<meta property="article:published_time" content="${new Date(a.terbit).toISOString()}">\n<meta property="article:section" content="${esc(a.kategori)}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n`,
     main,
   }));

@@ -79,6 +79,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .or{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:14px}
 .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .empty{padding:40px 0;color:var(--soft)}
+.art.photo{background:#f4f4f4}
+.art.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.read .art.photo{height:auto;aspect-ratio:2/1}
 .kicker{font-size:14px!important;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)!important;margin:0 0 10px!important}
 .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;padding:1px 9px;border-radius:999px;border:1.5px solid #111;color:#111;background:#fff}
 .tag.paid{background:#111;color:#fff}
