@@ -13,10 +13,11 @@ create table if not exists public.artikel (
 
 alter table public.artikel enable row level security;
 
--- Isi lengkap hanya untuk anggota yang sudah masuk.
+-- Isi lengkap boleh dibaca semua pengunjung (tanpa daftar/masuk).
 drop policy if exists "anggota boleh membaca" on public.artikel;
-create policy "anggota boleh membaca" on public.artikel
-  for select to authenticated using (tampil);
+drop policy if exists "semua boleh membaca" on public.artikel;
+create policy "semua boleh membaca" on public.artikel
+  for select to anon, authenticated using (tampil);
 
 -- Daftar judul + ringkasan untuk semua pengunjung (tanpa isi lengkap).
 create or replace view public.daftar_artikel as
