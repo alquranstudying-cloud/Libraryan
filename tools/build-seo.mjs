@@ -26,7 +26,7 @@ if (!list.length) throw new Error("Tidak ada artikel yang termuat; berkas lama t
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const bodyHtml = t => String(t || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
-  .map(p => p.startsWith("## ") ? `<h2>${esc(p.slice(3))}</h2>` : `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("\n");
+  .map(p => p.startsWith("## ") ? `<h2>${esc(p.slice(3))}</h2>` : `<p dir="auto">${esc(p).replace(/\n/g, "<br>")}</p>`).join("\n");
 const COL = [["#ffffff", "#111111"], ["#111111", "#ffffff"], ["#e9e9e9", "#111111"], ["#333333", "#dddddd"], ["#f5f5f5", "#555555"]];
 const art = (c, i) => `<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="300" height="120" fill="${c[0]}"/>${[0, 1, 2, 3, 4].map(k => `<rect x="${30 + k * 48 + (i * 7) % 20}" y="${30 + ((k * 37 + i * 13) % 30)}" width="${24 + (k % 2) * 10}" height="${90 - ((k * 37 + i * 13) % 30)}" rx="3" fill="${c[1]}" opacity="${.55 + k * .09}"/>`).join("")}<rect y="112" width="300" height="8" fill="#000" opacity=".15"/></svg>`;
 const day = d => new Date(d).toISOString().slice(0, 10);
@@ -51,6 +51,7 @@ const page = ({ pre, title, desc, canonical, type = "website", head = "", main }
 <meta property="og:image" content="${BASE}icons/icon-512.png">
 <meta property="og:locale" content="id_ID">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="${pre}icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="${pre}icons/favicon-32.png">
 <link rel="apple-touch-icon" href="${pre}icons/apple-touch-icon.png">
 <link rel="manifest" href="${pre}manifest.webmanifest">
