@@ -1,76 +1,44 @@
-// Daftar ebook dan buku berbayar Libraryan.
+// Daftar ebook dan buku berbayar Libraryan (sama dengan bagian Karya Tulis di portofolio Ahmad).
 // Pembelian dilakukan di lynk.id; website hanya menampilkan dan menautkan.
-// toko: alamat halaman lynk.id Ahmad (dipakai jika sebuah ebook tidak punya tautan sendiri).
-// Untuk menambah ebook, salin satu blok { ... } di bawah lalu ubah isinya.
+// Untuk menambah karya, salin satu blok { ... } di bawah lalu ubah isinya.
 window.LIBRARYAN_EBOOK = {
   toko: "https://lynk.id/ibnukhoir",
-  // coret = harga lama yang dicoret (boleh dihapus). ringkasan boleh dikosongkan.
   daftar: [
     {
       judul: "Bagaimana Menjawab Passion Murid di Pesantren",
-      ringkasan: "",
       jenis: "Ebook",
       harga: "Rp21.000",
-      coret: "Rp33.000",
-      tautan: "https://lynk.id/ibnukhoir/gpyjz3y8p3zg"
+      ringkasan: "Passion sebagai amanah yang perlu dikenali, dirawat, dan diarahkan, serta peran ustadz membantu tiap santri menemukan arahnya sendiri.",
+      tautan: "https://lynk.id/ibnukhoir/gpyjz3y8p3zg/checkout"
     },
     {
       judul: "Khutbah ku di Idul Fitri 1447 H",
-      ringkasan: "",
       jenis: "Ebook",
       harga: "Rp10.000",
-      tautan: "https://lynk.id/ibnukhoir/7qry3dq22rr0"
+      ringkasan: "Panduan sederhana dan terstruktur untuk menyusun naskah khutbah Idul Fitri, bagi khatib pemula maupun yang sudah berpengalaman.",
+      tautan: "https://lynk.id/ibnukhoir/7qry3dq22rr0/checkout"
     },
     {
       judul: "Santri dan Ikan",
-      ringkasan: "",
       jenis: "Ebook",
       harga: "Rp12.500",
-      tautan: "https://lynk.id/ibnukhoir/v3om4gpzdne4"
-    },
-    {
-      judul: "Kehidupan Guru",
-      ringkasan: "",
-      jenis: "Ebook",
-      harga: "Rp69.000",
-      tautan: "https://lynk.id/ibnukhoir/jDkPqYL"
+      ringkasan: "Strategi praktis menyeimbangkan pembinaan santri baru dan santri senior agar mereka tumbuh mandiri dan berakhlak baik.",
+      tautan: "https://lynk.id/ibnukhoir/v3om4gpzdne4/checkout"
     },
     {
       judul: "Generasi Cemas",
-      ringkasan: "",
       jenis: "Ebook",
       harga: "Rp15.000",
-      coret: "Rp25.000",
-      tautan: "https://lynk.id/ibnukhoir/p1z77114on43"
+      ringkasan: "Memahami perubahan cara hidup anak dan remaja di era layar, ditulis ringan untuk orang tua, guru, dan siapa pun yang peduli.",
+      tautan: "https://lynk.id/ibnukhoir/p1z77114on43/checkout"
     },
     {
-      judul: "However, your reward is Takwa",
-      ringkasan: "",
-      jenis: "Ebook",
+      judul: "Namun, Hadiah untukmu adalah Takwa",
+      jenis: "Buku",
       harga: "Rp53.000",
-      tautan: "https://lynk.id/ibnukhoir/jk67x878xp32"
-    },
-    {
-      judul: "Disiplin Positif di Pesantren (1: Dasar)",
-      ringkasan: "",
-      jenis: "Ebook",
-      harga: "Rp200.000",
-      tautan: "https://lynk.id/ibnukhoir/LwRdZDy"
-    },
-    {
-      judul: "Fakta Psikologi yang Menakjubkan",
-      ringkasan: "",
-      jenis: "Ebook",
-      harga: "Rp70.000",
-      tautan: "https://lynk.id/ibnukhoir/3w63woq28ko5"
-    },
-    // {
-    //   judul: "Judul ebook",
-    //   ringkasan: "Satu atau dua kalimat tentang isi ebook.",
-    //   jenis: "Ebook",            // Ebook atau Buku ilmiah
-    //   harga: "Rp49.000",
-    //   halaman: 120,              // boleh dikosongkan
-    //   tautan: "https://lynk.id/nama/produk"
-    // }
-  ]
+      ringkasan: "Kajian tematik QS. Al-Baqarah: 183 tentang tujuan besar puasa, yaitu takwa, bukan sekadar menahan lapar dan dahaga.",
+      tautan: "https://lynk.id/ibnukhoir/jk67x878xp32/checkout"
+    }
+  ],
+  sedangDitulis: "Dari Meja Halaqah Al-Qur'an untuk Dunia Pendidikan · Peta Kepulihan"
 };
