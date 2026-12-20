@@ -139,10 +139,15 @@ ${urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${day(d)}</lastmod></url>
 `);
 
 // 4. Daftar artikel terbaru di halaman utama (terlihat sebelum JavaScript berjalan)
-const idx = readFileSync("index.html", "utf8").split(GH_BASE).join(BASE);
+const raw = readFileSync("index.html", "utf8");
+const oldBase = (raw.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || GH_BASE;
+const idx = raw.split(oldBase).join(BASE);
 const re = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
 {
   const block = `<!--seo:start--><section class="hero band"><div class="wrap"><div><h1>Libraryan</h1><p>${esc(MOTO)}</p><div class="acts"><a class="btn" href="artikel/">Mulai membaca</a></div></div></div></section><section class="band"><div class="wrap"><div class="sec-h"><h2>Artikel terbaru</h2><a class="back" href="artikel/">Lihat semua</a></div><div class="grid">${list.slice(0, 6).map((a, i) => card(a, i, "")).join("")}</div></div></section><!--seo:end-->`;
   writeFileSync("index.html", re.test(idx) ? idx.replace(re, block) : idx);
 }
+// 5. robots.txt (hanya dibaca Google jika situs berada di akar domain, mis. https://libraryan.github.io/)
+writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
+
 console.log(`Selesai: ${list.length} artikel.`);
