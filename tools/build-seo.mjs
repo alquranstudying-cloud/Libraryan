@@ -51,8 +51,8 @@ const page = ({ pre, title, desc, canonical, type = "website", head = "", main }
 <meta property="og:image" content="${BASE}icons/icon-512.png">
 <meta property="og:locale" content="id_ID">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="${pre}icons/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="${pre}icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="${pre}icons/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="${pre}icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="${pre}icons/apple-touch-icon.png">
 <link rel="manifest" href="${pre}manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,12 +86,12 @@ for (const d of readdirSync("artikel", { withFileTypes: true }))
 list.forEach((a, i) => {
   const nx = list[(i + 1) % list.length];
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: a.judul, description: a.ringkasan, articleSection: a.kategori,
-    inLanguage: "id", datePublished: new Date(a.terbit).toISOString(), author: { "@type": "Person", name: "Ahmad" },
+    inLanguage: "id", datePublished: new Date(a.terbit).toISOString(), author: { "@type": "Person", name: "Ibnkhoir" },
     publisher: { "@type": "Organization", name: "Libraryan", logo: { "@type": "ImageObject", url: `${BASE}icons/icon-512.png` } },
     image: `${BASE}icons/icon-512.png`, mainEntityOfPage: artUrl(a) };
   const main = `<section class="band"><article class="read">
 <a class="back" href="../">Kembali ke artikel</a>
-<div class="meta"><span>${esc(a.kategori)}</span><span>${esc(a.menit)} menit baca</span><span>Oleh Ahmad</span><time datetime="${day(a.terbit)}">${tanggal(a.terbit)}</time></div>
+<div class="meta"><span>${esc(a.kategori)}</span><span>${esc(a.menit)} menit baca</span><span>Oleh Ibnkhoir</span><time datetime="${day(a.terbit)}">${tanggal(a.terbit)}</time></div>
 <h1>${esc(a.judul)}</h1>
 <div class="art">${art(COL[i % COL.length], i)}</div>
 <div class="body">
