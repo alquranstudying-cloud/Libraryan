@@ -86,12 +86,12 @@ for (const d of readdirSync("artikel", { withFileTypes: true }))
 list.forEach((a, i) => {
   const nx = list[(i + 1) % list.length];
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: a.judul, description: a.ringkasan, articleSection: a.kategori,
-    inLanguage: "id", datePublished: new Date(a.terbit).toISOString(), author: { "@type": "Person", name: "Ibnkhoir" },
+    inLanguage: "id", datePublished: new Date(a.terbit).toISOString(), author: { "@type": "Person", name: "Ibnukhoir" },
     publisher: { "@type": "Organization", name: "Libraryan", logo: { "@type": "ImageObject", url: `${BASE}icons/icon-512.png` } },
     image: `${BASE}icons/icon-512.png`, mainEntityOfPage: artUrl(a) };
   const main = `<section class="band"><article class="read">
 <a class="back" href="../">Kembali ke artikel</a>
-<div class="meta"><span>${esc(a.kategori)}</span><span>${esc(a.menit)} menit baca</span><span>Oleh Ibnkhoir</span><time datetime="${day(a.terbit)}">${tanggal(a.terbit)}</time></div>
+<div class="meta"><span>${esc(a.kategori)}</span><span>${esc(a.menit)} menit baca</span><span>Oleh Ibnukhoir</span><time datetime="${day(a.terbit)}">${tanggal(a.terbit)}</time></div>
 <h1>${esc(a.judul)}</h1>
 <div class="art">${art(COL[i % COL.length], i)}</div>
 <div class="body">
