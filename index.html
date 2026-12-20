@@ -96,23 +96,38 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .or{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:14px}
 .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .empty{padding:40px 0;color:var(--soft)}
+.kicker{font-size:14px!important;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)!important;margin:0 0 10px!important}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;padding:1px 9px;border-radius:999px;border:1.5px solid #111;color:#111;background:#fff}
+.tag.paid{background:#111;color:#fff}
+.shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.shelves a{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-decoration:none;border:1px solid var(--line);border-top:3px solid #111;border-radius:14px;padding:20px 22px}
+.shelves a:hover{border-color:#111}
+.shelves b{font-family:Newsreader,Georgia,serif;font-size:26px;font-weight:600;line-height:1.1}
+.shelves p{margin:0;color:var(--soft)}
+.card.book .art{height:200px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.buy b{font-size:18px}
+.btn.sm{min-height:38px;padding:0 16px;font-size:14px;white-space:nowrap;flex:none}
+@media(max-width:760px){.shelves{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
   <a class="logo" href="#beranda"><i></i>Libraryan</a>
   <a class="l" href="#artikel" data-nav="artikel">Artikel</a>
+  <a class="l" href="#ebook" data-nav="ebook">Ebook</a>
   <button class="btn ghost" id="install" type="button" hidden>Pasang aplikasi</button>
   <span id="navOut"><a class="l" href="#masuk" data-nav="masuk">Masuk</a> <a class="btn" href="#daftar">Daftar gratis</a></span>
   <span id="navIn" hidden><span class="l" id="hi" style="color:var(--soft);font-weight:600"></span> <button class="btn ghost" id="logout" type="button">Keluar</button></span>
 </div></nav>
 <main id="app"><section class="band"><div class="wrap empty">Memuat...</div></section></main>
 <footer class="band" style="padding-block:24px"><div class="wrap">
-  <span>Libraryan. Artikel hanya untuk anggota terdaftar.</span>
+  <span>Libraryan. Artikel gratis untuk anggota terdaftar. Ebook dijual di lynk.id.</span>
   <span>Tulisan singkat tentang Islam, kebiasaan, edukasi, pengembangan diri, dan kehidupan.</span>
 </div></footer>
 <div id="iosTip" class="band" hidden style="padding-block:14px;background:var(--panel);font-size:15px"><div class="wrap">Pasang Libraryan di iPhone: ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>Tambahkan ke Layar Utama</b>. <button class="btn ghost" id="iosClose" type="button" style="min-height:36px;margin-left:8px">Tutup</button></div></div>
 <script src="config.js"></script>
+<script src="ebook.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="app.js"></script>
 <script>
