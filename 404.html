@@ -7,7 +7,7 @@
 <script>
 // Artikel baru yang halamannya belum dibuat tetap bisa dibuka lewat aplikasi utama.
 (function(){
-  var base=/\.github\.io$/.test(location.hostname)?"/Libraryan/":"/";
+  var base=/^\/Libraryan\//i.test(location.pathname)?location.pathname.slice(0,11):"/";
   var m=location.pathname.match(/\/artikel\/([a-z0-9-]+)\/?$/i);
   location.replace(base+(m?"#baca-"+m[1].toLowerCase():""));
 })();

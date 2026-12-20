@@ -7,7 +7,13 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync
 const GH_BASE = "https://alquranstudying-cloud.github.io/Libraryan/";
 // Jika memakai domain sendiri, GitHub Pages menyimpan namanya di berkas CNAME; semua alamat ikut domain itu.
 const CNAME = existsSync("CNAME") ? readFileSync("CNAME", "utf8").trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "") : "";
-const BASE = CNAME ? `https://${CNAME}/` : GH_BASE;
+// Tanpa CNAME, alamat diturunkan dari nama repo di GitHub Action (mis. organisasi/organisasi.github.io).
+const REPO = process.env.GITHUB_REPOSITORY || "";
+const [OWNER, NAME] = REPO.split("/");
+const BASE = CNAME ? `https://${CNAME}/`
+  : !REPO ? GH_BASE
+  : NAME.toLowerCase() === `${OWNER.toLowerCase()}.github.io` ? `https://${NAME.toLowerCase()}/`
+  : `https://${OWNER.toLowerCase()}.github.io/${NAME}/`;
 const MOTO = "Tulisan singkat tentang Islam, kebiasaan, edukasi, pengembangan diri, dan juga seputar kehidupan.";
 
 const cfg = readFileSync("config.js", "utf8");
