@@ -7,11 +7,11 @@
 <script>
 // Artikel baru yang halamannya belum dibuat tetap bisa dibuka lewat aplikasi utama.
 (function(){
-  var base="/Libraryan/";
+  var base=/\.github\.io$/.test(location.hostname)?"/Libraryan/":"/";
   var m=location.pathname.match(/\/artikel\/([a-z0-9-]+)\/?$/i);
   location.replace(base+(m?"#baca-"+m[1].toLowerCase():""));
 })();
 </script>
 </head>
-<body><p>Halaman tidak ditemukan. <a href="/Libraryan/">Kembali ke Libraryan</a></p></body>
+<body><p>Halaman tidak ditemukan. <a href="./">Kembali ke Libraryan</a></p></body>
 </html>

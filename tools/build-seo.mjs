@@ -4,7 +4,10 @@
 import vm from "node:vm";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
 
-const BASE = "https://alquranstudying-cloud.github.io/Libraryan/";
+const GH_BASE = "https://alquranstudying-cloud.github.io/Libraryan/";
+// Jika memakai domain sendiri, GitHub Pages menyimpan namanya di berkas CNAME; semua alamat ikut domain itu.
+const CNAME = existsSync("CNAME") ? readFileSync("CNAME", "utf8").trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "") : "";
+const BASE = CNAME ? `https://${CNAME}/` : GH_BASE;
 const MOTO = "Tulisan singkat tentang Islam, kebiasaan, edukasi, pengembangan diri, dan juga seputar kehidupan.";
 
 const cfg = readFileSync("config.js", "utf8");
@@ -130,10 +133,10 @@ ${urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${day(d)}</lastmod></url>
 `);
 
 // 4. Daftar artikel terbaru di halaman utama (terlihat sebelum JavaScript berjalan)
-const idx = readFileSync("index.html", "utf8");
+const idx = readFileSync("index.html", "utf8").split(GH_BASE).join(BASE);
 const re = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
-if (re.test(idx)) {
+{
   const block = `<!--seo:start--><section class="hero band"><div class="wrap"><div><h1>Libraryan</h1><p>${esc(MOTO)}</p><div class="acts"><a class="btn" href="artikel/">Mulai membaca</a></div></div></div></section><section class="band"><div class="wrap"><div class="sec-h"><h2>Artikel terbaru</h2><a class="back" href="artikel/">Lihat semua</a></div><div class="grid">${list.slice(0, 6).map((a, i) => card(a, i, "")).join("")}</div></div></section><!--seo:end-->`;
-  writeFileSync("index.html", idx.replace(re, block));
+  writeFileSync("index.html", re.test(idx) ? idx.replace(re, block) : idx);
 }
 console.log(`Selesai: ${list.length} artikel.`);
