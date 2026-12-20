@@ -49,7 +49,8 @@ const tanggal = d => new Date(d).toLocaleDateString("id-ID", { day: "numeric", m
 const artUrl = a => `${BASE}artikel/${a.slug}/`;
 
 const pic = (a, i, pre, lazy = true) => imgOk(a) ? `<img src="${pre}${IMG[a.slug]}" alt=""${lazy ? ' loading="lazy"' : ""}>` : art(COL[i % COL.length], i);
-const artBox = (a, i, pre, lazy = true) => IMG[a.slug] === false ? "" : `<div class="art${imgOk(a) ? " photo" : ""}">${pic(a, i, pre, lazy)}</div>`;
+// Hanya artikel yang diberi gambar di gambar.js yang memakai sampul; lainnya tanpa gambar.
+const artBox = (a, i, pre, lazy = true) => imgOk(a) ? `<div class="art photo">${pic(a, i, pre, lazy)}</div>` : "";
 const card = (a, i, pre) => `<a class="card" href="${pre}artikel/${a.slug}/">${artBox(a, i, pre)}<div class="bd"><div class="meta"><span class="tag">Gratis</span><span>${esc(a.kategori)}</span><span>${esc(a.menit)} menit baca</span></div><h3>${esc(a.judul)}</h3><p>${esc(a.ringkasan)}</p></div></a>`;
 
 const page = ({ pre, title, desc, canonical, type = "website", head = "", main, image = `${BASE}icons/icon-512.png` }) => `<!DOCTYPE html>
