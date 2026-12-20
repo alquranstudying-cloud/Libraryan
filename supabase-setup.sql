@@ -14,6 +14,7 @@ create table if not exists public.artikel (
 alter table public.artikel enable row level security;
 
 -- Isi lengkap boleh dibaca semua pengunjung (tanpa daftar/masuk).
+grant select on public.artikel to anon, authenticated;
 drop policy if exists "anggota boleh membaca" on public.artikel;
 drop policy if exists "semua boleh membaca" on public.artikel;
 create policy "semua boleh membaca" on public.artikel
