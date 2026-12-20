@@ -22,7 +22,7 @@ const loadList=async()=>{
   list=data||[];return list;
 };
 const cardsHtml=l=>l.length?l.map((a,i)=>`<a class="card" href="#baca-${esc(a.slug)}"><div class="art">${art(COL[i%COL.length],i)}</div><div class="bd"><div class="meta"><span class="tag">Gratis</span><span>${esc(a.kategori)}</span><span>${esc(a.menit)} menit baca</span></div><h3>${esc(a.judul)}</h3><p>${esc(a.ringkasan)}</p></div></a>`).join(""):'<p class="empty">Belum ada artikel.</p>';
-const bodyHtml=t=>String(t||"").split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>p.startsWith("## ")?`<h2>${esc(p.slice(3))}</h2>`:`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("");
+const bodyHtml=t=>String(t||"").split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>p.startsWith("## ")?`<h2>${esc(p.slice(3))}</h2>`:`<p dir="auto">${esc(p).replace(/\n/g,"<br>")}</p>`).join("");
 
 
 const V={
