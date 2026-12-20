@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Halaman tidak ditemukan | Libraryan</title>
+<script>
+// Artikel baru yang halamannya belum dibuat tetap bisa dibuka lewat aplikasi utama.
+(function(){
+  var base="/Libraryan/";
+  var m=location.pathname.match(/\/artikel\/([a-z0-9-]+)\/?$/i);
+  location.replace(base+(m?"#baca-"+m[1].toLowerCase():""));
+})();
+</script>
+</head>
+<body><p>Halaman tidak ditemukan. <a href="/Libraryan/">Kembali ke Libraryan</a></p></body>
+</html>
