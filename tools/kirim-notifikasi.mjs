@@ -5,6 +5,8 @@ import { readFileSync } from "node:fs";
 import webpush from "web-push";
 
 const rahasia = (process.env.NOTIF_KUNCI_RAHASIA || "").trim();
+const cekSaja = !!process.env.CEK_SAJA; // hanya memeriksa sambungan, tidak mengirim
+if (!rahasia && cekSaja) throw new Error("Rahasia NOTIF_KUNCI_RAHASIA belum diisi di GitHub (Settings > Secrets and variables > Actions).");
 if (!rahasia) {
   console.log("Rahasia NOTIF_KUNCI_RAHASIA belum diisi di GitHub, notifikasi dilewati.");
   process.exit(0);
@@ -30,6 +32,10 @@ const rpc = async (fn, body) => {
 };
 
 const { artikel, langganan } = await rpc("notif_ambil", { kunci: rahasia });
+if (cekSaja) {
+  console.log(`Pemeriksaan berhasil: kunci cocok dengan Supabase. Artikel menunggu notifikasi: ${artikel.length}. Pelanggan: ${langganan.length}. Tidak ada yang dikirim.`);
+  process.exit(0);
+}
 if (!artikel.length) { console.log(`Tidak ada artikel baru. Pelanggan: ${langganan.length}.`); process.exit(0); }
 console.log(`Artikel baru: ${artikel.map(a => a.slug).join(", ")}. Pelanggan: ${langganan.length}.`);
 

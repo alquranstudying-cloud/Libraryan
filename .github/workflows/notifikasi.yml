@@ -1,11 +1,14 @@
 # Memeriksa artikel baru di Supabase dan mengirim notifikasi ke pembaca yang menekan "Kabari saya".
 # Berjalan otomatis tiap 30 menit, atau manual lewat tab Actions > "Kirim notifikasi artikel baru" > Run workflow.
+# Pada usulan perubahan (pull request) hanya memeriksa sambungan, tanpa mengirim apa pun.
 name: Kirim notifikasi artikel baru
 
 on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/notifikasi.yml", "tools/kirim-notifikasi.mjs", "config.js"]
 
 permissions:
   contents: read
@@ -27,4 +30,5 @@ jobs:
       - name: Kirim notifikasi
         env:
           NOTIF_KUNCI_RAHASIA: ${{ secrets.NOTIF_KUNCI_RAHASIA }}
+          CEK_SAJA: ${{ github.event_name == 'pull_request' && '1' || '' }}
         run: node tools/kirim-notifikasi.mjs
