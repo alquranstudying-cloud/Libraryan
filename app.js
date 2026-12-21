@@ -24,7 +24,7 @@ const loadList=async()=>{
   if(error){console.error(error);return []}
   list=data||[];return list;
 };
-const cardsHtml=l=>l.length?l.map((a,i)=>`<a class="card" href="#baca-${esc(a.slug)}">${artBox(a,i)}<div class="bd"><div class="meta"><span class="tag">Gratis</span><span>${esc(a.kategori)}</span><span>${esc(a.menit)} menit baca</span></div><h3>${esc(a.judul)}</h3><p>${esc(a.ringkasan)}</p></div></a>`).join(""):'<p class="empty">Belum ada artikel.</p>';
+const cardsHtml=l=>l.length?l.map((a,i)=>`<a class="card" href="artikel/${esc(a.slug)}/">${artBox(a,i)}<div class="bd"><div class="meta"><span class="tag">Gratis</span><span>${esc(a.kategori)}</span><span>${esc(a.menit)} menit baca</span></div><h3>${esc(a.judul)}</h3><p>${esc(a.ringkasan)}</p></div></a>`).join(""):'<p class="empty">Belum ada artikel.</p>';
 const inl=t=>esc(t).replace(/\*([^*\n]+)\*/g,"<em>$1</em>").replace(/\n/g,"<br>");
 const bodyHtml=t=>{let f=0;return String(t||"").split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>p.startsWith("## ")?`<h2>${inl(p.slice(3))}</h2>`:p.startsWith("^ ")?`<p dir="auto" class="foot" style="font:15px/1.6 Manrope,system-ui,sans-serif;color:#555;${f++?"":"border-top:1px solid #e2e2e2;padding-top:18px;margin-top:36px;"}">${inl(p.slice(2))}</p>`:`<p dir="auto">${inl(p)}</p>`).join("")};
 

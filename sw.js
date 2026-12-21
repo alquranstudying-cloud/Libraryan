@@ -1,6 +1,6 @@
 // Libraryan service worker: utamakan jaringan, pakai simpanan saat offline.
-const CACHE = "libraryan-v7";
-const SHELL = ["./", "index.html", "app.js", "config.js", "ebook.js", "gambar.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const CACHE = "libraryan-v8";
+const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "ebook.js", "gambar.js", "manifest.webmanifest", "icons/favicon.svg", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

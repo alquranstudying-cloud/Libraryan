@@ -1,0 +1,37 @@
+# Membuat ulang halaman artikel untuk Google dari isi Supabase.
+# Berjalan otomatis tiap 6 jam, setiap ada perubahan di main, atau manual lewat tab Actions > "Perbarui halaman untuk Google" > Run workflow.
+name: Perbarui halaman untuk Google
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["artikel/**", "sitemap.xml", "robots.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Buat halaman artikel dan sitemap
+        run: node tools/build-seo.mjs
+      - name: Simpan jika ada perubahan
+        run: |
+          git add -A artikel sitemap.xml robots.txt index.html
+          if git diff --cached --quiet; then echo "Tidak ada perubahan."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Perbarui halaman artikel untuk Google"
+          git push
