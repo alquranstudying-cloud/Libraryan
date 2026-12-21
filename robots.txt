@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alquranstudying-cloud.github.io/Libraryan/sitemap.xml
