@@ -1,0 +1,30 @@
+# Memeriksa artikel baru di Supabase dan mengirim notifikasi ke pembaca yang menekan "Kabari saya".
+# Berjalan otomatis tiap 30 menit, atau manual lewat tab Actions > "Kirim notifikasi artikel baru" > Run workflow.
+name: Kirim notifikasi artikel baru
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notifikasi
+  cancel-in-progress: false
+
+jobs:
+  kirim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pasang alat pengirim
+        run: npm install --no-save --no-package-lock web-push@3
+      - name: Kirim notifikasi
+        env:
+          NOTIF_KUNCI_RAHASIA: ${{ secrets.NOTIF_KUNCI_RAHASIA }}
+        run: node tools/kirim-notifikasi.mjs

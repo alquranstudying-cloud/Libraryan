@@ -33,6 +33,7 @@
   <a class="logo" href="#beranda"><i></i>Libraryan</a>
   <a class="l" href="#artikel" data-nav="artikel">Artikel</a>
   <a class="l" href="#ebook" data-nav="ebook">Ebook</a>
+  <button class="btn ghost" id="notif" type="button" hidden>Kabari saya</button>
   <button class="btn ghost" id="install" type="button" hidden>Pasang aplikasi</button>
 </div></nav>
 <main id="app"><!--seo:start--><section class="hero band"><div class="wrap"><div><h1>Libraryan</h1><p>Tulisan singkat tentang Islam, kebiasaan, edukasi, pengembangan diri, dan juga seputar kehidupan.</p><div class="acts"><a class="btn" href="artikel/">Mulai membaca</a></div></div></div></section><section class="band"><div class="wrap"><div class="sec-h"><h2>Artikel terbaru</h2><a class="back" href="artikel/">Lihat semua</a></div><div class="grid"><a class="card" href="artikel/kelas-menengah-melemah/"><div class="bd"><div class="meta"><span class="tag">Gratis</span><span>Kehidupan</span><span>4 menit baca</span></div><h3>Ketika Kelas Menengah Semakin Melemah</h3><p>Jumlah kelas menengah di Indonesia terus menyusut, sementara bebannya makin berat. Apa sebabnya, dan bagaimana dunia usaha bisa bertahan?</p></div></a><a class="card" href="artikel/sunk-cost-fallacy/"><div class="bd"><div class="meta"><span class="tag">Gratis</span><span>Pengembangan diri</span><span>4 menit baca</span></div><h3>Mengapa Kita Bertahan pada Pilihan yang Keliru?</h3><p>Mengenal sunk cost fallacy dan opportunity cost, dua hal yang diam-diam membuat kita sulit melepaskan pilihan yang sudah tidak bermanfaat.</p></div></a><a class="card" href="artikel/saat-tuhan-bercerita/"><div class="bd"><div class="meta"><span class="tag">Gratis</span><span>Islam</span><span>7 menit baca</span></div><h3>Saat Tuhan Bercerita: Memahami Makna dan Pesan di Balik Kisah-Kisah Al-Qur&#39;an</h3><p>Mengapa kisah Al-Qur&#39;an bukan dongeng, cara membacanya, dan cara menyampaikannya hari ini.</p></div></a><a class="card" href="artikel/bukan-sekadar-menghargai/"><div class="bd"><div class="meta"><span class="tag">Gratis</span><span>Islam</span><span>4 menit baca</span></div><h3>Bukan hanya sekadar tentang menghargai</h3><p>Islam tidak cukup mengajarkan kita menghargai orang lain, tetapi juga peduli kepada mereka.</p></div></a><a class="card" href="artikel/islam-kok-moderat/"><div class="bd"><div class="meta"><span class="tag">Gratis</span><span>Islam</span><span>4 menit baca</span></div><h3>Islam, kok moderat?</h3><p>Apa sebenarnya makna moderasi (wasathiyah) dalam Islam, dan mengapa sering disalahpahami.</p></div></a><a class="card" href="artikel/kenapa-hidup-penuh-kesulitan/"><div class="bd"><div class="meta"><span class="tag">Gratis</span><span>Islam</span><span>5 menit baca</span></div><h3>Kenapa hidup penuh dengan kesulitan?</h3><p>Catatan dari kajian Ust. Oemar Mita: jarang berdoa, sering menyakiti orang lain, dan dosa.</p></div></a></div></div></section><!--seo:end--></main>
@@ -41,11 +42,13 @@
   <span>Tulisan singkat tentang Islam, kebiasaan, edukasi, pengembangan diri, dan kehidupan.</span>
 </div></footer>
 <div id="iosTip" class="band" hidden style="padding-block:14px;background:var(--panel);font-size:15px"><div class="wrap">Pasang Libraryan di iPhone: ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>Tambahkan ke Layar Utama</b>. <button class="btn ghost" id="iosClose" type="button" style="min-height:36px;margin-left:8px">Tutup</button></div></div>
+<div id="notifTip" class="band" hidden role="status" style="position:fixed;left:0;right:0;bottom:0;z-index:10;border-top:1px solid var(--line);padding-block:14px;background:var(--panel);font-size:15px"><div class="wrap"><span id="notifMsg"></span> <button class="btn ghost" id="notifClose" type="button" style="min-height:36px;margin-left:8px">Tutup</button></div></div>
 <script src="config.js"></script>
 <script src="ebook.js"></script>
 <script src="gambar.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="app.js"></script>
+<script src="notif.js"></script>
 <script>
 {
 let ev=null;const b=document.getElementById("install");
