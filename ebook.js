@@ -5,6 +5,13 @@ window.LIBRARYAN_EBOOK = {
   toko: "https://lynk.id/ibnukhoir",
   daftar: [
     {
+      judul: "Peta Kepulihan",
+      jenis: "Ebook",
+      harga: "Rp56.000",
+      ringkasan: "Catatan tentang penyesalan, Islam, dan jalan pulang: kapan penyesalan menjadi kebaikan, kapan menjadi hambatan, dan bagaimana seorang mukmin memulihkan diri darinya.",
+      tautan: "https://lynk.id/ibnukhoir/lrj844plzqgo/checkout"
+    },
+    {
       judul: "Bagaimana Menjawab Passion Murid di Pesantren",
       jenis: "Ebook",
       harga: "Rp21.000",
@@ -40,5 +47,5 @@ window.LIBRARYAN_EBOOK = {
       tautan: "https://lynk.id/ibnukhoir/jk67x878xp32/checkout"
     }
   ],
-  sedangDitulis: "Dari Meja Halaqah Al-Qur'an untuk Dunia Pendidikan · Peta Kepulihan"
+  sedangDitulis: "Dari Meja Halaqah Al-Qur'an untuk Dunia Pendidikan"
 };
