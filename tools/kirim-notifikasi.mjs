@@ -32,17 +32,33 @@ const rpc = async (fn, body) => {
 };
 
 const { artikel, langganan } = await rpc("notif_ambil", { kunci: rahasia });
+
+// Ebook baru di rak (ebook.js). Kuncinya "ebook:<kode produk lynk>", disimpan di tabel yang sama dengan artikel.
+let ebookBaru = [];
+try {
+  const window = {};
+  new Function("window", readFileSync("ebook.js", "utf8"))(window);
+  const daftar = (window.LIBRARYAN_EBOOK?.daftar || []).map(e => ({
+    ...e, kunciNotif: "ebook:" + ((String(e.tautan || "").match(/lynk\.id\/[^/]+\/([^/?#]+)/) || [])[1] || e.judul),
+  }));
+  const sudah = new Set(await rpc("notif_sudah", { kunci: rahasia, p_slug: daftar.map(e => e.kunciNotif) }) || []);
+  ebookBaru = daftar.filter(e => !sudah.has(e.kunciNotif));
+} catch (e) {
+  console.log(`Pemeriksaan ebook dilewati: ${e.message} (sudahkah notifikasi-ebook.sql dijalankan di Supabase?)`);
+}
+
 if (cekSaja) {
-  console.log(`Pemeriksaan berhasil: kunci cocok dengan Supabase. Artikel menunggu notifikasi: ${artikel.length}. Pelanggan: ${langganan.length}. Tidak ada yang dikirim.`);
+  console.log(`Pemeriksaan berhasil: kunci cocok dengan Supabase. Artikel menunggu notifikasi: ${artikel.length}. Ebook menunggu: ${ebookBaru.length}. Pelanggan: ${langganan.length}. Tidak ada yang dikirim.`);
   process.exit(0);
 }
-if (!artikel.length) { console.log(`Tidak ada artikel baru. Pelanggan: ${langganan.length}.`); process.exit(0); }
-console.log(`Artikel baru: ${artikel.map(a => a.slug).join(", ")}. Pelanggan: ${langganan.length}.`);
+if (!artikel.length && !ebookBaru.length) { console.log(`Tidak ada artikel atau ebook baru. Pelanggan: ${langganan.length}.`); process.exit(0); }
+console.log(`Artikel baru: ${artikel.map(a => a.slug).join(", ") || "-"}. Ebook baru: ${ebookBaru.map(e => e.judul).join(", ") || "-"}. Pelanggan: ${langganan.length}.`);
 
 // Banyak artikel sekaligus: cukup satu notifikasi ringkas agar tidak mengganggu.
-const pesan = artikel.length <= 3
+const pesan = !artikel.length ? [] : artikel.length <= 3
   ? artikel.map(a => ({ title: "Artikel baru di Libraryan", body: a.judul, url: `${BASE}#baca-${a.slug}`, tag: a.slug }))
   : [{ title: "Libraryan", body: `${artikel.length} artikel baru sudah terbit. Ketuk untuk membaca.`, url: `${BASE}#artikel`, tag: "artikel-baru" }];
+for (const e of ebookBaru.slice(0, 3)) pesan.push({ title: `${e.jenis || "Ebook"} baru di Libraryan`, body: e.judul, url: `${BASE}#ebook`, tag: e.kunciNotif });
 
 const mati = new Set();
 let terkirim = 0, gagal = 0;
@@ -59,5 +75,5 @@ for (const sub of langganan) {
   }
 }
 
-await rpc("notif_selesai", { kunci: rahasia, p_slug: artikel.map(a => a.slug), p_mati: [...mati] });
+await rpc("notif_selesai", { kunci: rahasia, p_slug: [...artikel.map(a => a.slug), ...ebookBaru.map(e => e.kunciNotif)], p_mati: [...mati] });
 console.log(`Terkirim ${terkirim}, gagal ${gagal}, perangkat tidak aktif dihapus ${mati.size}.`);

@@ -76,3 +76,22 @@ revoke all on function public.langganan_tambah(text, text, text), public.langgan
   public.notif_ambil(text), public.notif_selesai(text, text[], text[]), public.notif_kunci_benar(text) from public;
 grant execute on function public.langganan_tambah(text, text, text), public.langganan_hapus(text),
   public.notif_ambil(text), public.notif_selesai(text, text[], text[]) to anon, authenticated;
+-- Libraryan: notifikasi juga untuk ebook baru di rak ebook.
+-- Jalankan seluruh isi file ini sekali di Supabase > SQL Editor > New query > Run. Aman dijalankan ulang.
+
+-- Ebook lama dianggap sudah diberitahukan; hanya Peta Kepulihan (dan ebook berikutnya) yang dikabarkan.
+insert into public.notifikasi_terkirim (slug) values
+  ('ebook:gpyjz3y8p3zg'), ('ebook:7qry3dq22rr0'), ('ebook:v3om4gpzdne4'),
+  ('ebook:p1z77114on43'), ('ebook:jk67x878xp32')
+on conflict do nothing;
+
+-- Dipanggil GitHub Action: dari daftar kunci, mana yang sudah pernah diberitahukan.
+create or replace function public.notif_sudah(kunci text, p_slug text[]) returns text[]
+language plpgsql security definer set search_path = public as $$
+begin
+  if not notif_kunci_benar(kunci) then raise exception 'kunci salah'; end if;
+  return coalesce((select array_agg(slug) from notifikasi_terkirim where slug = any(coalesce(p_slug, '{}'))), '{}');
+end $$;
+
+revoke all on function public.notif_sudah(text, text[]) from public;
+grant execute on function public.notif_sudah(text, text[]) to anon, authenticated;
