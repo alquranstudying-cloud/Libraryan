@@ -14,7 +14,7 @@ window.LIBRARYAN_EBOOK = {
     {
       judul: "Bagaimana Menjawab Passion Murid di Pesantren",
       jenis: "Ebook",
-      harga: "Rp21.000",
+      harga: "Rp62.000",
       ringkasan: "Passion sebagai amanah yang perlu dikenali, dirawat, dan diarahkan, serta peran ustadz membantu tiap santri menemukan arahnya sendiri.",
       tautan: "https://lynk.id/ibnukhoir/gpyjz3y8p3zg/checkout"
     },
