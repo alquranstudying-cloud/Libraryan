@@ -98,3 +98,5 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .book .btn{margin-top:auto}
 .btn.sm{min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap}
 @media(max-width:760px){.shelves{grid-template-columns:minmax(0,1fr)}}
+/* Stabilo: ditulis ==begini== di isi artikel. Goresan kuning lembut dengan tepi tidak rata; tiap baris digores sendiri. */
+.read .body mark{color:inherit;padding:.06em .22em .04em;margin:0 -.1em;border-radius:.7em .25em .8em .3em/.35em .6em .3em .7em;background:linear-gradient(178.6deg,transparent 9%,rgba(255,226,64,.5) 11%,rgba(255,234,110,.72) 48%,rgba(255,222,50,.55) 88%,transparent 91%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
