@@ -40,7 +40,8 @@ const imgOk = a => typeof IMG[a.slug] === "string" && /^gambar\/[\w.-]+$/.test(I
 const ogImg = a => imgOk(a) ? BASE + IMG[a.slug] : `${BASE}icons/icon-512.png`;
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const inl = t => esc(t).replace(/\*([^*\n]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
+// Penanda di isi artikel: *miring* dan ==stabilo== (harus sama dengan app.js).
+const inl = t => esc(t).replace(/==([^=\n]+)==/g, "<mark>$1</mark>").replace(/\*([^*\n]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
 const bodyHtml = t => { let f = 0; return String(t || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
   .map(p => p.startsWith("## ") ? `<h2>${inl(p.slice(3))}</h2>`
     : p.startsWith("^ ") ? `<p dir="auto" class="foot" style="font:15px/1.6 Manrope,system-ui,sans-serif;color:#555;${f++ ? "" : "border-top:1px solid #e2e2e2;padding-top:18px;margin-top:36px;"}">${inl(p.slice(2))}</p>`
